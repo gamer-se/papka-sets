@@ -1,0 +1,10 @@
+{
+  "name": "papka-sets",
+  "private": true,
+  "description": "Gallery of link sets of the Papka community: submissions, checks, moderation",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "site": "node scripts/build-site.mjs _site"
+  }
+}

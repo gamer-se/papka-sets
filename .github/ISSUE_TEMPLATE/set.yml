@@ -1,0 +1,61 @@
+name: Опубликовать набор
+description: Предложить свой набор ссылок для галереи сообщества Papka. Его проверит автоматическая проверка, потом модератор.
+title: "Набор: "
+labels: ["заявка"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Сделайте ссылку на набор в Papka New Tab («Поделиться набором») или на странице https://gamer-se.github.io/papka/community/s/ и вставьте её ниже.
+        Публикуется только то, что в ссылке: название, ссылки и папки. Ваш логин GitHub будет указан как автор набора.
+  - type: input
+    id: link
+    attributes:
+      label: Ссылка на набор
+      description: Адрес вида https://gamer-se.github.io/papka/community/s/#v1.…
+      placeholder: https://gamer-se.github.io/papka/community/s/#v1.
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Название
+      description: До 80 знаков. Что это за подборка.
+    validations:
+      required: true
+  - type: textarea
+    id: desc
+    attributes:
+      label: Кому и зачем пригодится
+      description: До 500 знаков. Без рекламы и обещаний.
+    validations:
+      required: true
+  - type: dropdown
+    id: topic
+    attributes:
+      label: Тема
+      options: [ИИ-сервисы, Учёба и курсы, Работа и карьера, Безопасность, Финансы и учёт, Дизайн, Разработка, Видео и звук, Тексты и редактура, Поиск и проверка, Путешествия, Дом и быт, Другое]
+    validations:
+      required: true
+  - type: dropdown
+    id: license
+    attributes:
+      label: Лицензия набора
+      description: На каких условиях другие могут брать вашу подборку.
+      options: ["CC BY 4.0 — с указанием автора", "CC0 — без условий"]
+      default: 0
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Правила
+      options:
+        - label: Подборку собрал я сам, ссылки ведут на открытые страницы.
+          required: true
+        - label: В наборе нет рекламы, партнёрских ссылок и сокращённых адресов.
+          required: true
+        - label: В наборе нет личных данных — моих и чужих — и ссылок на закрытые документы.
+          required: true
+        - label: Я прочитал правила публикации (RULES.md) и согласен, что набор могут снять по жалобе.
+          required: true

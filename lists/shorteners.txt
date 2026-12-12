@@ -1,0 +1,25 @@
+# Сервисы коротких ссылок: за ними не видно, куда ведёт адрес, поэтому в галерею такие ссылки не берём.
+# Одна строка — один домен; поддомены тоже попадают под запрет. После # — комментарий.
+bit.ly
+bitly.com
+tinyurl.com
+t.co
+goo.gl
+ow.ly
+buff.ly
+is.gd
+v.gd
+cutt.ly
+rebrand.ly
+rb.gy
+shorturl.at
+t.ly
+tiny.cc
+s.id
+lnkd.in
+clck.ru
+vk.cc
+goo.su
+u.to
+qps.ru
+surl.li

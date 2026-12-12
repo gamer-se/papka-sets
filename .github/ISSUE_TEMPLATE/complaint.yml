@@ -1,0 +1,26 @@
+name: Пожаловаться на набор
+description: Сообщить о вредной, чужой, рекламной или незаконной ссылке в опубликованном наборе.
+title: "Жалоба: "
+labels: ["жалоба"]
+body:
+  - type: input
+    id: set
+    attributes:
+      label: Номер набора
+      description: Указан на карточке набора в галерее, например s12.
+    validations:
+      required: true
+  - type: dropdown
+    id: reason
+    attributes:
+      label: Что не так
+      options: [Вредный или мошеннический сайт, Личные данные, Нарушает закон, Реклама или спам, Нарушены мои права, Ссылка не работает, Другое]
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Подробнее
+      description: Какая ссылка и почему. Не пишите сюда свои личные данные — модератор свяжется с вами здесь, в комментариях.
+    validations:
+      required: true

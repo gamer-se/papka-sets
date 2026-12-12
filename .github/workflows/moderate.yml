@@ -1,0 +1,36 @@
+# Модерация метками: «принято» публикует набор, «снять» убирает его из галереи. Скрипт сам проверяет, что метку
+# поставил человек с правом записи, коммитит только sets/ и removed.json и затем обновляет сайт с gallery.json.
+name: Модерация
+on:
+  issues:
+    types: [labeled]
+permissions:
+  contents: write
+  issues: write
+jobs:
+  moderate:
+    if: github.event.label.name == 'принято' || github.event.label.name == 'снять'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      changed: ${{ steps.run.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - id: run
+        name: Опубликовать или снять
+        run: node scripts/moderate.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  site:
+    needs: moderate
+    if: needs.moderate.outputs.changed == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml

@@ -1,0 +1,38 @@
+# Публикует данные галереи на GitHub Pages: gallery.json (собирается из sets/), наборы, removed.json.
+# Запускается после модерации (коммит токеном GITHUB_TOKEN сам не запускает другие workflow), после ручной правки
+# sets/ или списков и вручную. Settings → Pages → Source: GitHub Actions.
+name: Сайт
+on:
+  push:
+    branches: [main]
+    paths: ['sets/**', 'removed.json', 'scripts/**']
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node scripts/build-site.mjs _site
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v5
