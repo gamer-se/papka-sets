@@ -3,6 +3,8 @@
 //   gallery.json    — what the gallery page loads: every set with its links, newest first. Built by scripts/build-site.mjs
 //                     when the site is published, never committed: two moderators at once then never edit the same file.
 //   removed.json    — the log of sets taken down: id, title, date, reason (never the complaint's text or its author).
+// Ids: s<issue number> for a set that came as a submission, a<number> for a set the moderators added themselves
+// (scripts/curated.mjs); the two never collide.
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -34,7 +36,7 @@ export function setFile({ id, issue, form, author, submitted, published, set, sh
 
 export function readSets(dir) {
   if (!existsSync(dir)) return [];
-  return readdirSync(dir).filter(f => /^s\d+\.json$/.test(f)).map(f => JSON.parse(readFileSync(join(dir, f), 'utf8')));
+  return readdirSync(dir).filter(f => /^[as]\d+\.json$/.test(f)).map(f => JSON.parse(readFileSync(join(dir, f), 'utf8')));
 }
 
 export function buildGallery(sets, now = new Date()) {
@@ -45,7 +47,7 @@ export function buildGallery(sets, now = new Date()) {
     for (const t of s.tabs) { const h = hostOf(t.url); if (h) freq[h] = (freq[h] || 0) + 1; }
     const gIndex = new Map(s.groups.map((g, i) => [g.id, i]));
     return {
-      id: s.id, title: s.title, desc: s.desc, topic: s.topic, license: s.license, author: s.author, published: s.published,
+      id: s.id, title: s.title, desc: s.desc, topic: s.topic, license: s.license, author: s.author, ...(s.by ? { by: s.by } : {}), published: s.published,
       count: s.tabs.length,
       folders: s.groups.map(g => (gIndex.has(g.parent) ? [g.title, g.color, gIndex.get(g.parent)] : [g.title, g.color])),
       hosts: Object.entries(freq).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 8).map(e => e[0]),

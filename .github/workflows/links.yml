@@ -1,0 +1,28 @@
+# Проверка, открываются ли ссылки. Запускается вручную: Actions → «Ссылки» → Run workflow.
+# Без адресов проверяет все опубликованные наборы; адреса из поля передаются через переменную окружения,
+# поэтому чужой текст не попадает в команды. Ничего не меняет в репозитории.
+name: Ссылки
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: 'Адреса через пробел (пусто — все опубликованные наборы)'
+        required: false
+        type: string
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Проверить ссылки
+        run: node scripts/links.mjs
+        env:
+          LINKS: ${{ inputs.urls }}

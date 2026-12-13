@@ -240,3 +240,41 @@ test('a complaint is answered, and «снять» on it takes the set down and l
   assert.deepEqual(gh2.log.closed, [30]);
   assert.equal(await moderate({ issue: complaint, label: { name: 'снять' }, sender: { login: 'artur' } }, { gh: fakeGh(), root, commit: noGit }), 'missing');
 });
+
+test('links: report lists broken first, then the ones a robot could not open', async () => {
+  const { checkLinks, summary } = await import('../scripts/links.mjs');
+  const status = { 'https://a.example/': 'ok', 'https://b.example/': 'broken', 'https://c.example/': 'unknown' };
+  const rows = await checkLinks(['https://a.example/', 'https://b.example/', 'https://c.example/', 'https://a.example/'], async u => status[u], 2);
+  assert.deepEqual(rows.map(r => r.status), ['broken', 'unknown', 'ok']);
+  const text = summary(rows);
+  assert.match(text, /Проверено ссылок: 3\. Открываются: 1, не открываются: 1, не ответили роботу: 1\./);
+  assert.ok(text.indexOf('b.example') < text.indexOf('c.example'));
+});
+
+test('curated sets: a-ids, same key keeps its id, checks run, by is shown in the gallery', async () => {
+  const { buildCurated, toTabSet } = await import('../scripts/curated.mjs');
+  const { setIdOf } = await import('../scripts/check.mjs');
+  const root = mkdtempSync(join(tmpdir(), 'curated-'));
+  const spec = [
+    { key: 'one', title: 'Первый', desc: 'Описание', topic: 'dev', groups: [['Справочники', 'blue', [['devhints.io', 'Devhints'], ['https://regex101.com/', 'regex101'], ['stackoverflow.com', 'Stack Overflow']]]] },
+    { key: 'two', title: 'Второй', desc: 'Описание', topic: 'nope', groups: [] },
+    { key: 'bad', title: 'Плохой', desc: 'Описание', topic: 'other', groups: [['Г', 'red', [['bit.ly/x', 'a'], ['bit.ly/y', 'b'], ['bit.ly/z', 'c']]]] }
+  ];
+  mkdirSync(join(root, 'lists'), { recursive: true });
+  writeFileSync(join(root, 'lists', 'shorteners.txt'), 'bit.ly\n');
+  assert.equal(toTabSet(spec[0]).tabs[0].url, 'https://devhints.io');
+  const first = await buildCurated(spec, { root, author: 'gamer-se', by: 'Papka' });
+  assert.deepEqual(first.files.map(f => f.id), ['a1']);
+  assert.equal(first.problems.length, 2);
+  const f = first.files[0];
+  assert.equal(f.tabs.length, 3); assert.equal(f.groups[0].title, 'Справочники'); assert.equal(f.by, 'Papka'); assert.equal(f.issue, null);
+  mkdirSync(join(root, 'sets')); writeFileSync(join(root, 'sets', 'a1.json'), JSON.stringify(f));
+  const again = await buildCurated([spec[0], { ...spec[0], key: 'three', title: 'Третий' }], { root, author: 'gamer-se' });
+  assert.deepEqual(again.files.map(x => x.id), ['a1', 'a2']);
+  assert.equal(again.files[0].published, f.published);
+  assert.equal(readSets(join(root, 'sets')).length, 1);
+  const g = buildGallery([f]);
+  assert.equal(g.sets[0].by, 'Papka'); assert.equal(g.sets[0].id, 'a1');
+  assert.equal(setIdOf('a7'), 'a7'); assert.equal(setIdOf('#12'), 's12'); assert.equal(setIdOf('S3'), 's3'); assert.equal(setIdOf('b3'), null);
+  await assert.rejects(buildCurated(spec, { root, author: 'bad login' }));
+});

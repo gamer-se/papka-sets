@@ -20,7 +20,7 @@ export function readList(root, name) {
   return readFileSync(p, 'utf8').split('\n').map(l => l.replace(/#.*/, '').trim().toLowerCase().replace(/^www\./, '')).filter(Boolean);
 }
 
-export const setIdOf = v => { const m = String(v || '').trim().match(/^#?s?(\d{1,7})$/i); return m ? 's' + Number(m[1]) : null; };
+export const setIdOf = v => { const m = String(v || '').trim().match(/^#?([as])?(\d{1,7})$/i); return m ? (m[1] || 's').toLowerCase() + Number(m[2]) : null; };
 
 export async function checkIssue(issue, { gh, root, probe, urlhaus, now = Date.now() }) {
   const labels = (issue.labels || []).map(l => (typeof l === 'string' ? l : l.name));
