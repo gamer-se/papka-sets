@@ -16,7 +16,25 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
+  # Pages может быть ещё не включён (закрытый репозиторий на бесплатном тарифе): тогда публикация пропускается без ошибки
+  probe:
+    runs-on: ubuntu-24.04
+    outputs:
+      on: ${{ steps.p.outputs.on }}
+    steps:
+      - id: p
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/pages" --silent 2>/dev/null; then
+            echo "on=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "on=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::GitHub Pages в репозитории выключен, галерея не опубликована. Включить: Settings → Pages → Source: GitHub Actions."
+          fi
   deploy:
+    needs: probe
+    if: needs.probe.outputs.on == 'true'
     runs-on: ubuntu-24.04
     environment:
       name: github-pages
