@@ -1,0 +1,44 @@
+{
+ "papkaTabSet": 1,
+ "saved": "2026-12-13T09:27:49.109Z",
+ "source": "papka-community",
+ "id": "s1",
+ "issue": 1,
+ "title": "Пробный набор: справочники для веба",
+ "desc": "Проверка работы репозитория заявок. Не настоящая заявка: после проверки её снимут.",
+ "topic": "dev",
+ "license": "CC-BY-4.0",
+ "author": "gamer-se",
+ "submitted": "2026-12-13T09:24:14Z",
+ "published": "2026-12-13T09:27:49.109Z",
+ "groups": [
+  {
+   "id": "g1",
+   "title": "Справочники",
+   "color": "blue"
+  }
+ ],
+ "tabs": [
+  {
+   "url": "https://developer.mozilla.org/ru/docs/Web/HTML",
+   "title": "HTML — MDN Web Docs",
+   "group": "g1"
+  },
+  {
+   "url": "https://developer.mozilla.org/ru/docs/Web/CSS",
+   "title": "CSS — MDN Web Docs",
+   "group": "g1"
+  },
+  {
+   "url": "https://www.w3.org/WAI/standards-guidelines/wcag/",
+   "title": "WCAG — W3C",
+   "group": "g1"
+  },
+  {
+   "url": "https://caniuse.com/",
+   "title": "Can I use",
+   "group": "g1"
+  }
+ ],
+ "share": "v1.lZCxSsNQGEZf5fLNN7lNAw7ZSgpasC4RMpQOaXKJgTQpuUkDihAnBwcXd_EN2qJQK6mv8N9X8EkkGUUQp2853xnODdZwLI4SDuhZN3SkLbX6gd4ZtbShLR114zB9R5-6oQ3t6KjvqaU9HWjP6JU-9COjHb3RljbgSOHMZrgqy5VyhIjkWqb5ShbmMr9O0jQw8yIWRSWiPFTClwtxdjk9B0c37Kt5YtPxBfPlgo3zUIEP5vw_MtfzwOF63l-quq7N2u7__mgiVBlkUVBEyoirJJJpkkkl6jCIBTh8d3Ta-3zb_aEJgyyplDTDfNmRbpCxCauU7LA5R9y3iC1w0Mtv_cCxSCuJDo7gYDgYnhjW0LBs3H4D"
+}
