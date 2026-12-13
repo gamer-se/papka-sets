@@ -278,3 +278,9 @@ test('curated sets: a-ids, same key keeps its id, checks run, by is shown in the
   assert.equal(setIdOf('a7'), 'a7'); assert.equal(setIdOf('#12'), 's12'); assert.equal(setIdOf('S3'), 's3'); assert.equal(setIdOf('b3'), null);
   await assert.rejects(buildCurated(spec, { root, author: 'bad login' }));
 });
+
+test('gallery: sets published together keep number order', () => {
+  const at = '2026-12-13T15:00:00.000Z';
+  const mk = id => ({ id, title: id, desc: '', topic: 'other', license: 'CC-BY-4.0', author: 'x', published: at, groups: [], tabs: [], share: '' });
+  assert.deepEqual(buildGallery([mk('a10'), mk('a2'), mk('a1')]).sets.map(s => s.id), ['a1', 'a2', 'a10']);
+});

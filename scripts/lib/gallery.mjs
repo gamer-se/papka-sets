@@ -41,7 +41,8 @@ export function readSets(dir) {
 
 export function buildGallery(sets, now = new Date()) {
   const topics = {};
-  const out = sets.slice().sort((a, b) => String(b.published).localeCompare(String(a.published))).map(s => {
+  // newest first; sets published at the same moment keep their number order (a1, a2 … a10)
+  const out = sets.slice().sort((a, b) => String(b.published).localeCompare(String(a.published)) || String(a.id).localeCompare(String(b.id), 'en', { numeric: true })).map(s => {
     topics[s.topic] = (topics[s.topic] || 0) + 1;
     const freq = {};
     for (const t of s.tabs) { const h = hostOf(t.url); if (h) freq[h] = (freq[h] || 0) + 1; }
