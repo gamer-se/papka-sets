@@ -42,6 +42,9 @@ test('the form is read: fields, empty answers, ticked boxes, licence', async () 
   assert.equal(licenseOf('что-то'), null);
   assert.equal(topicId('Учёба и курсы'), 'learn');
   assert.equal(topicId('Непонятно'), 'other');
+  // a link wrapped in `code`, <angle brackets> or words is still read
+  for (const v of ['` https://gamer-se.github.io/papka/community/s/#v1.abc `', '<https://gamer-se.github.io/papka/community/s/#v1.abc>', 'вот: https://gamer-se.github.io/papka/community/s/#v1.abc спасибо'])
+    assert.equal(parseForm(body({ link: v })).link, 'https://gamer-se.github.io/papka/community/s/#v1.abc');
 });
 
 test('a clean set passes, and the report says so', async () => {

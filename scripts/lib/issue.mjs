@@ -19,10 +19,13 @@ export function parseForm(body) {
     if (key === 'rules') {
       const boxes = [...value.matchAll(/^- \[([ xX])\]\s*(.*)$/gm)];
       out.rules = { ticked: boxes.filter(b => b[1] !== ' ').length, total: boxes.length };
-    } else out[key] = value;
+    } else out[key] = key === 'link' ? linkOf(value) : value;
   }
   return out;
 }
+
+// The link as pasted: people and some tools wrap it in `code` or <angle brackets> or add words around it
+export const linkOf = v => { const m = String(v || '').match(/https?:\/\/[^\s`<>"']+/); return m ? m[0] : String(v || '').trim(); };
 
 // The licence chosen in the form → its short name
 export const licenseOf = v => (/^CC0/i.test(v || '') ? 'CC0-1.0' : /^CC BY/i.test(v || '') ? 'CC-BY-4.0' : null);

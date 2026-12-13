@@ -1,4 +1,4 @@
-// Copy of community/core/sharelink.js (dbd9345). Do not edit here: run community/_src/sync-vendor.sh
+// Copy of community/core/sharelink.js (796320e). Do not edit here: run community/_src/sync-vendor.sh
 // A set of links carried inside a web address: the community page of Papka, variant 6 ("a set in a link, no server").
 // Everything after # stays in the browser: the server that serves the page never receives it.
 //
